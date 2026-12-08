@@ -1,0 +1,32 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.11
+    commands:
+      - echo "Installing Terraform..."
+      - curl -fsSL https://releases.hashicorp.com/terraform/1.9.5/terraform_1.9.5_linux_amd64.zip -o terraform.zip
+      - unzip -o terraform.zip -d /usr/local/bin/
+      - terraform -version
+
+  pre_build:
+    commands:
+      - echo "Initializing Terraform..."
+      - terraform init -input=false
+
+  build:
+    commands:
+      - echo "Running terraform plan..."
+      - terraform plan -input=false -out=tfplan
+      - echo "Plan completed."
+
+  post_build:
+    commands:
+      - echo "Saving plan artifact..."
+      - cp tfplan plan_output/tfplan || true
+
+artifacts:
+  files:
+    - '**/*'
+  base-directory: .
