@@ -7,7 +7,7 @@ variable "aws_region" {
 variable "project_name" {
   description = "Project name prefix for resources"
   type        = string
-  default     = "lab5-v2"
+  default     = "lab5-version2"
 }
 
 variable "vpc_cidr" {
