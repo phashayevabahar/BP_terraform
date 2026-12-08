@@ -1,6 +1,6 @@
 The structure 
 
-terraform-codepipeline-lab/
+terraform-codepipeline-lab/  
 ├── .gitignore  
 ├── README.md  
 ├── main.tf  
